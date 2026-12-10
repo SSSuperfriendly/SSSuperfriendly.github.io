@@ -124,21 +124,16 @@
   margin-left: 20px;
 }
 
-.news-body {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
+.news-company {
+  white-space: nowrap;
 }
 
 .news-logo {
-  flex: none;
-  margin-top: 3px;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.25em;
   object-fit: contain;
-}
-
-.news-content {
-  flex: 1;
-  min-width: 0;
+  vertical-align: -0.15em;
 }
 
 .news-content p {
