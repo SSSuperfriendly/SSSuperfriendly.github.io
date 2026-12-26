@@ -8,6 +8,11 @@
 // filtering, transitions and viewport re-rendering.
 
 var navScrollRafId = null;
+const homeSections = document.getElementById('News')
+  ? Array.from(document.querySelectorAll('#site-nav [data-section]'), link => ({
+      link, section: document.getElementById(link.dataset.section)
+    }))
+  : [];
 
 var navAnchorOffset = {
   desktop: 40,
@@ -18,6 +23,18 @@ function updateSiteNav() {
   var nav = document.getElementById('site-nav');
   if (nav) {
     nav.classList.toggle('is-floating', window.scrollY > 20);
+  }
+  if (homeSections.length) {
+    // On tall displays the final anchor can be reached before it gets to the top.
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    const threshold = Math.max(88, window.innerHeight * .25);
+    const active = homeSections.findLast(({ section }) =>
+      section.getBoundingClientRect().top <= threshold ||
+      (atEnd && '#' + section.id === location.hash)) || homeSections[0];
+    if (!active.link.hasAttribute('aria-current')) {
+      homeSections.forEach(({ link }) => link.removeAttribute('aria-current'));
+      active.link.setAttribute('aria-current', 'location');
+    }
   }
 }
 
@@ -46,6 +63,8 @@ function initSiteNav() {
   var nav = document.getElementById('site-nav');
   updateSiteNav();
   window.addEventListener('scroll', handleSiteNavScroll, { passive: true });
+  window.addEventListener('resize', handleSiteNavScroll);
+  window.addEventListener('hashchange', handleSiteNavScroll);
 
   if (!nav) {
     return;
@@ -90,11 +109,39 @@ function initSiteNav() {
         behavior: prefersReducedMotion ? 'auto' : 'smooth'
       });
       history.pushState(null, '', hash);
+      handleSiteNavScroll();
     });
   });
 }
 
 initSiteNav();
+
+function initAcademicBio() {
+  const dialog = document.getElementById('bio-dialog');
+  if (!dialog) return;
+  const trigger = document.querySelector('[aria-controls="bio-dialog"]');
+  const status = dialog.querySelector('[role="status"]');
+  const copy = dialog.querySelector('.bio-dialog__copy');
+  trigger.addEventListener('click', () => {
+    status.textContent = '';
+    dialog.showModal();
+  });
+  dialog.querySelector('.bio-dialog__close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  copy.addEventListener('click', async () => {
+    // Only the public paragraph can be copied. Never read the user's selection.
+    try {
+      await navigator.clipboard.writeText(dialog.querySelector('#bio-text').textContent.trim());
+      status.textContent = 'Copied!';
+    } catch {
+      status.textContent = 'Allow clipboard access and try again.';
+    }
+  });
+}
+
+initAcademicBio();
 
 // ================================================================
 // Research section: the default "Favorite" list is already in the HTML

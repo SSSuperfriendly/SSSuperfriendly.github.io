@@ -1,0 +1,27 @@
+/* Shared by the homepage and the Astro blog. */
+:root {
+  --tongji-blue: #005daa;
+}
+
+::selection {
+  background-color: rgb(0 93 170 / 25%);
+}
+
+/* Keep the stroke on each line of a wrapped title without shifting the type. */
+.ink-mark {
+  padding-inline: .19em;
+  margin-inline: -.19em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: url('../images/tongji-marker.svg') no-repeat left 65% / 0% 1.08em;
+  transition: background-size 150ms ease-out;
+}
+
+[aria-current] > .ink-mark,
+.ink-hover:is(:hover, :focus-visible) .ink-mark {
+  background-size: 100% 1.08em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-mark { transition: none; }
+}

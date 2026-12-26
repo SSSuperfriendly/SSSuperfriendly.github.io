@@ -5,9 +5,8 @@
 
 /* ---------------------------------------------------------------- nav */
 
-.site-nav__links a.is-active {
+.site-nav__links a[aria-current] {
   color: #222;
-  font-weight: 700;
 }
 
 /* ---------------------------------------------------------- skip link */
@@ -398,13 +397,15 @@
    the compact (mobile) and org (desktop) variants. */
 .bio-affiliation--compact,
 .bio-affiliation--org {
-  color: #005DAA;
+  color: var(--tongji-blue);
 }
 
-/* Bio links as a 2-row, right-aligned icon grid (4 top + 3 bottom).
-   Mirrors the old Hexo sidebar's Font Awesome icons: fa-file-pdf /
-   fa-graduation-cap / fa-github / fa-x-twitter / fa-linkedin-in /
-   fa-orcid / fa-envelope. */
+/* On narrow desktops, keep the left-hand name and Bio button within reach. */
+@media (min-width: 601px) and (max-width: 999px) {
+  .bio-layout { margin-inline-start: clamp(20px, 520px - 50vw, 180px); }
+}
+
+/* Bio links as a 2-row, right-aligned icon grid (4 top + 3 bottom). */
 .bio-links {
   display: flex;
   flex-direction: row;
@@ -429,20 +430,94 @@
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.bio-links .bio-link:disabled {
+.bio-links button.bio-link {
   padding: 0;
   border: 0;
   background: transparent;
-  color: #888;
-  cursor: default;
+  cursor: pointer;
 }
 
-.bio-links a.bio-link:hover,
-.bio-links a.bio-link:focus {
+.bio-links .bio-link:hover,
+.bio-links .bio-link:focus {
   color: #3589cd;
   background-color: #eaf2fa;
   text-decoration: none;
 }
+
+#bio-dialog {
+  width: min(30rem, 100% - 32px);
+  max-height: calc(100dvh - 40px);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  color: #222;
+  background: white;
+  box-shadow: 0 16px 60px rgb(0 26 54 / 18%);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  overscroll-behavior: contain;
+}
+
+#bio-dialog::backdrop {
+  background: rgb(15 30 46 / 30%);
+  backdrop-filter: blur(3px);
+}
+
+.bio-dialog__inner { padding: clamp(20px, 5vw, 30px); }
+.bio-dialog__inner header,
+.bio-dialog__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+#bio-heading {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 400 28px/1.2 'DM Serif Display', Georgia, serif;
+}
+
+#bio-text {
+  margin: 16px 0 22px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+#bio-dialog button {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.bio-dialog__close {
+  width: 36px;
+  height: 36px;
+  margin-right: -8px;
+  font-size: 25px;
+  color: #666;
+  background: transparent;
+  border-radius: 50%;
+}
+
+.bio-dialog__close:hover { background: #f1f4f6; }
+.bio-dialog__actions { font-size: 14px; color: var(--tongji-blue); }
+.bio-dialog__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 11px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--tongji-blue);
+  color: white;
+}
+
+.bio-dialog__copy i { margin: 0; }
+.bio-dialog__copy:hover { background: #004e8f; }
+.bio-dialog__copy:focus-visible { outline: 2px solid var(--tongji-blue); outline-offset: 3px; }
 
 @media (max-width: 600px) {
   /* Keep the seven existing links on a single row when space permits. */

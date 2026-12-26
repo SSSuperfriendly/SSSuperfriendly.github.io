@@ -9,7 +9,7 @@
     <meta name="author" content="Chen Kunpeng">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Kunpeng Chen's personal homepage: undergraduate at Tongji University (Guohao College), researching High-Performance AI and AI Systems.">
-    <meta name="deploy-sha" content="37b6baf5d667b4f5b6183c47d99b04ba38e6de1f">
+    <meta name="deploy-sha" content="734adf0ff4f5d69464602876875a6be43ac1bf40">
 <link rel="canonical" href="https://SSSuperfriendly.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kunpeng Chen">
@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="/css/mobile.css" media="screen and (max-width: 600px)">
     <link rel="stylesheet" href="/css/desktop.css" media="print">
     <link rel="stylesheet" href="/css/extras.css">
-    <link rel="stylesheet" href="/css/content-protection.css">
+    <link rel="stylesheet" href="/css/highlights.css">
     <script defer src="/js/content-protection.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,16 +39,16 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
       <div class="site-nav__inner">
-        <a class="site-nav__brand" href="/#Top">
-          <span class="site-nav__brand-full">Kunpeng Chen</span>
-          <span class="site-nav__brand-short">Kunpeng</span>
+        <a class="site-nav__brand ink-hover" href="/#Top">
+          <span class="site-nav__brand-full ink-mark">Kunpeng Chen</span>
+          <span class="site-nav__brand-short ink-mark">Kunpeng</span>
         </a>
         <div class="site-nav__links">
-          <a href="/#Top">About Me</a>
-          <a href="/#News">News</a>
-          <a href="/research/" class="">Research</a>
+          <a href="/#Top" data-section="Top" aria-current="location"><span class="ink-mark">About Me</span></a>
+          <a href="/#News" data-section="News"><span class="ink-mark">News</span></a>
+          <a href="/research/" data-section="Research"><span class="ink-mark">Research</span></a>
           <a href="/blogs/">Blogs</a>
-          <a href="/book/">Contact Me</a>
+          <a href="/book/"><span class="ink-mark">Contact Me</span></a>
         </div>
       </div>
     </nav>
@@ -58,13 +58,13 @@
           <div class="bio-sidebar">
             <h1 class="name-info">
               <span class="name-info__names">
-                <span class="name-info__en">Kunpeng Chen</span>
+                <span class="name-info__en ink-hover"><span class="ink-mark">Kunpeng Chen</span></span>
               </span>
               <span class="bio-affiliation bio-affiliation--compact">Tongji University</span>
               <span class="bio-affiliation bio-affiliation--org">Tongji University</span>
             </h1>
             <div class="bio-links" aria-label="Links">
-              <button class="bio-link" type="button" disabled title="CV currently unavailable" aria-label="CV currently unavailable"><i class="fas fa-file-pdf" aria-hidden="true"></i></button>
+              <button class="bio-link" type="button" title="Bio" aria-label="Bio" aria-haspopup="dialog" aria-controls="bio-dialog"><i class="fas fa-address-card" aria-hidden="true"></i></button>
               <a class="bio-link" href="https://sssuperfriendly.github.io/" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
               <a class="bio-link" href="https://github.com/SSSuperfriendly" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
               <a class="bio-link" href="https://x.com/peng_kun96266" target="_blank" rel="noopener noreferrer" title="Twitter" aria-label="Twitter"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
@@ -94,6 +94,21 @@
             </div>
           </div>
         </div>
+        <dialog id="bio-dialog" aria-labelledby="bio-heading" aria-describedby="bio-text">
+          <div class="bio-dialog__inner">
+            <header>
+              <h2 id="bio-heading">Academic Bio</h2>
+              <button type="button" class="bio-dialog__close" aria-label="Close bio">&times;</button>
+            </header>
+            <p id="bio-text">Kunpeng Chen is pursuing a B.Eng. in Computer Science and Technology at Guohao College, Tongji University. He works with Prof. Kun Yuan on AI systems at Peking University’s Center for Machine Learning Research. His research interests include spatial intelligence, multimodal generative AI, and AI for sustainability.</p>
+            <div class="bio-dialog__actions">
+              <span role="status"></span>
+              <button type="button" class="bio-dialog__copy" autofocus>
+                <i class="far fa-copy" aria-hidden="true"></i>Copy Bio
+              </button>
+            </div>
+          </div>
+        </dialog>
 
         <p class="about-more"><a class="button bio-button" href="/about/">Read More</a></p>
       </section>
