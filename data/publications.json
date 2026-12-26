@@ -4,15 +4,25 @@
     "title": "Interesting Ahead",
     "isPlaceholder": true,
     "authors": [
-      { "name": "Kunpeng Chen", "isHighlight": true },
-      { "name": "and his Co-authors", "isHighlight": false }
+      {
+        "name": "Kunpeng Chen",
+        "isHighlight": true
+      },
+      {
+        "name": "and his Co-authors",
+        "isHighlight": false
+      }
     ],
     "venue": "Coming Soon",
     "venueType": "insub",
     "image": "",
     "links": {},
     "highlights": [],
-    "topics": ["selected", "spatial intelligence", "ai-systems"],
+    "topics": [
+      "selected",
+      "spatial intelligence",
+      "ai-systems"
+    ],
     "year": 2026,
     "show": true
   },
@@ -26,7 +36,10 @@
     "image": "/images/mecefo-v2.png",
     "links": {},
     "highlights": [],
-    "topics": ["selected", "ai-systems"],
+    "topics": [
+      "selected",
+      "ai-systems"
+    ],
     "year": 2026,
     "show": true
   }

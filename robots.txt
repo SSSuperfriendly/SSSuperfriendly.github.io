@@ -1,5 +1,16 @@
+# AI training crawlers
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+Disallow: /
+
+# Google generative AI usage preferences
+User-agent: Google-Extended
+Disallow: /
+
+# Search engines and other crawlers
 User-agent: *
 Allow: /
 
-Sitemap: https://SSSuperfriendly.github.io/sitemap.xml
-Sitemap: https://SSSuperfriendly.github.io/blogs/sitemap-index.xml
+Sitemap: https://sssuperfriendly.github.io/sitemap.xml
+Sitemap: https://sssuperfriendly.github.io/blogs/sitemap-index.xml

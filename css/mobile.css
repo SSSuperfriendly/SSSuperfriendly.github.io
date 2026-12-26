@@ -20,8 +20,9 @@ a:hover {
   transition: transform 0.3s ease;
 }
 
-body{
+body {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .site-nav {
@@ -120,16 +121,26 @@ body{
   align-items: center;
   justify-content: flex-end;
   width: auto;
-  gap: 14px;
+  gap: clamp(6px, 2.6vw, 14px);
 }
 
 .site-nav__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  white-space: nowrap;
   color: #666;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 11px;
   font-weight: 600;
   text-decoration: none;
   transition: color 0.2s ease;
+}
+
+@media (max-width: 374px) {
+  .site-nav__brand { display: none; }
+  .site-nav__links { width: 100%; justify-content: space-between; }
+  .site-nav.is-floating .site-nav__inner { width: 100%; padding-inline: 10px; }
 }
 
 .site-nav__links a:hover,
@@ -190,7 +201,16 @@ h2 strong {
   gap: 4px;
   margin: 0;
   border: none;
-  max-width: 62%;
+  max-width: 100%;
+}
+
+@media (max-width: 485px) {
+  .research-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .research-filter { justify-content: flex-start; }
 }
 
 .research-filter__indicator {
@@ -202,10 +222,11 @@ h2 strong {
   background: #efefef;
   color: #777;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.3;
-  padding: 3px 7px;
+  padding: 6px 8px;
+  min-height: 30px;
   border-radius: 4px;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -340,18 +361,49 @@ hr {
 }
 
 .paper-card {
+  min-width: 0;
+  padding: 14px 0;
+  overflow-wrap: anywhere;
+  animation: research-content-enter 0.3s ease both;
+}
+
+.paper-card__main {
   display: flex;
-  flex-direction: row;
   align-items: center;
   gap: 14px;
-  min-width: 0;
-  margin: 0;
-  padding: 14px 0;
-  text-decoration: none;
+  min-height: 44px;
+}
+
+.paper-card a.paper-card__main {
   color: inherit;
-  background: transparent;
-  -webkit-tap-highlight-color: transparent;
-  animation: research-content-enter 0.3s ease both;
+  text-decoration: none;
+}
+
+.paper-card a:focus-visible {
+  outline: 2px solid #3589cd;
+  outline-offset: 2px;
+}
+
+.paper-card__action, .paper-card__links a {
+  color: #246b9f;
+  font-weight: 600;
+}
+
+.paper-card__action { margin-left: 10px; }
+
+.paper-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 4px;
+}
+
+.paper-card__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  font-size: 13px;
+  text-decoration: none;
 }
 
 .paper-card:nth-child(2) { animation-delay: 0.035s; }
@@ -368,8 +420,8 @@ hr {
 
 .paper-card__media {
   flex-shrink: 0;
-  width: 88px;
-  height: 88px;
+  width: clamp(70px, 22vw, 88px);
+  aspect-ratio: 1;
   overflow: hidden;
   border-radius: 4px;
   background: #f2f2f2;
@@ -378,7 +430,7 @@ hr {
 .paper-card__media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -395,11 +447,7 @@ hr {
   font-weight: 700;
   line-height: 1.35;
   color: #111;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  overflow: hidden;
+  display: block;
 }
 
 .paper-card__title--placeholder {
@@ -415,13 +463,7 @@ hr {
   color: #999;
 }
 
-.paper-card:active {
-  opacity: 0.85;
-}
-
-.paper-card--static {
-  cursor: default;
-}
+.paper-card a:active { opacity: 0.85; }
 
 /* Experience section styling */
 .experience-section {
@@ -461,6 +503,7 @@ hr {
 
 .exp-info {
   display: flex;
+  min-width: 0;
   flex-direction: column;
   flex: 1;
   gap: 4px;
@@ -505,7 +548,7 @@ hr {
 /* Mobile bio layout */
 .bio-layout {
   display: grid;
-  grid-template-columns: 80px 1fr;
+  grid-template-columns: 80px minmax(0, 1fr);
   grid-template-areas:
     "photo identity"
     "intro intro"
@@ -519,7 +562,7 @@ hr {
 .bio-sidebar {
   grid-area: identity;
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 0;
 }
 
 .bio-links {
@@ -553,6 +596,7 @@ hr {
 
 .profile-img {
   grid-area: photo;
+  align-self: center;
   width: 80px;
   height: 80px;
   object-fit: cover;
@@ -614,8 +658,8 @@ hr {
 }
 
 .bio-text {
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.55;
   margin: 0;
 }
 
@@ -639,21 +683,14 @@ hr {
 }
 
 .news-content {
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.55;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
 .news-content a,
 .news-content strong {
   font-family: inherit;
-}
-
-#Research a.paper-card,
-#Research a.paper-card:hover,
-#Research a.paper-card:focus {
-  color: inherit;
-  text-decoration: none;
 }
 
 .button {

@@ -1,0 +1,11 @@
+body, body * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Preserve normal editing in form fields. */
+input, textarea, [contenteditable]:not([contenteditable="false"]),
+[contenteditable]:not([contenteditable="false"]) * {
+  -webkit-user-select: text;
+  user-select: text;
+}

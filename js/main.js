@@ -79,7 +79,7 @@ function initSiteNav() {
       }
 
       event.preventDefault();
-      var layout = window.innerWidth <= 600 ? 'mobile' : 'desktop';
+      var layout = window.matchMedia('(max-width: 600px)').matches ? 'mobile' : 'desktop';
       var targetTop = target.getBoundingClientRect().top
         + window.scrollY
         - navAnchorOffset[layout];
@@ -119,7 +119,7 @@ const placeholderTitleIdeas = [
 ];
 
 function getPublicationLayoutMode() {
-  return window.innerWidth <= 600 ? 'mobile' : 'desktop';
+  return window.matchMedia('(max-width: 600px)').matches ? 'mobile' : 'desktop';
 }
 
 function getActiveResearchFilter() {
@@ -172,7 +172,7 @@ async function loadAuthorLinks() {
 }
 
 function publicationMatchesFilter(publication, filter) {
-  if (!publication.show) {
+  if (publication.show !== true) {
     return false;
   }
   const topics = publication.topics || [];
@@ -304,7 +304,7 @@ function initPlaceholderTitleEffects(container) {
 
 function updateResearchFilterIndicator() {
   const filter = document.querySelector('.research-filter');
-  if (!filter || window.innerWidth <= 600) {
+  if (!filter || window.matchMedia('(max-width: 600px)').matches) {
     return;
   }
 

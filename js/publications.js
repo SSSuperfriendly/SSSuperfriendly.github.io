@@ -27,20 +27,31 @@
     });
   }
 
-  // Primary link for mobile paper cards: leaderboard → project → paper
-  function getPublicationCardLink(links) {
-    if (!links) {
-      return '';
+  // Retain the original primary choices. A standalone Demo or Code also works.
+  const mobileOrder = ['leaderboard', 'project', 'paper', 'demo', 'code', 'benchmark'];
+
+  function linkItemsFor(links, misc, order = mobileOrder) {
+    const items = [];
+    const seen = new Set();
+    function add(text, raw, isMisc) {
+      const url = typeof raw === 'string' ? raw.trim() : '';
+      if (!text || !/^(https?:\/\/|\/(?!\/))/i.test(url) || seen.has(url)) return;
+      seen.add(url);
+      items.push({ text, url, isMisc });
     }
-    return links.leaderboard || links.project || links.paper || '';
+    for (const type of new Set([...order, ...Object.keys(links || {})])) {
+      add(type.charAt(0).toUpperCase() + type.slice(1), links?.[type], false);
+    }
+    if (misc) add(misc.text, misc.link, true);
+    return items;
   }
 
-  // Primary link for desktop title: project → paper
+  function getPublicationCardLink(links, misc) {
+    return linkItemsFor(links, misc)[0]?.url || '';
+  }
+
   function getPublicationTitleLink(links) {
-    if (!links) {
-      return '';
-    }
-    return links.project || links.paper || '';
+    return linkItemsFor(links, null, ['project', 'paper'])[0]?.url || '';
   }
 
   function createHighlightsHTML(highlights) {
@@ -66,27 +77,31 @@
   }
 
   function createPublicationHTMLMobile(pub) {
-    const cardLink = getPublicationCardLink(pub.links);
-    const tag = cardLink ? 'a' : 'div';
-    const hrefAttr = cardLink
-      ? ` href="${escapeHTML(cardLink)}" target="_blank" rel="noopener noreferrer"`
+    const [primary, ...others] = linkItemsFor(pub.links, pub.misc);
+    const tag = primary ? 'a' : 'div';
+    const hrefAttr = primary
+      ? ` href="${escapeHTML(primary.url)}" target="_blank" rel="noopener noreferrer"`
       : '';
-    const staticClass = cardLink ? '' : ' paper-card--static';
-
-    const mediaHTML = pub.image
-      ? `<div class="paper-card__media">
-            <img src="${escapeHTML(pub.image)}" alt="${escapeHTML(pub.title)}">
-          </div>`
+    const media = pub.image
+      ? `<span class="paper-card__media"><img src="${escapeHTML(pub.image)}" alt=""></span>`
       : '';
+    const action = primary ? `<span class="paper-card__action">${escapeHTML(primary.text)} ↗</span>` : '';
+    // Secondary links are siblings of the main target, never nested anchors.
+    const more = others.length ? `<div class="paper-card__links">${others.map((item) =>
+      `<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.text)}</a>`
+    ).join('')}</div>` : '';
 
     return `
-        <${tag}${hrefAttr} class="paper-card fade-in delay-2${staticClass}${pub.image ? '' : ' paper-card--no-media'}">
-          ${mediaHTML}
-          <div class="paper-card__body">
-            <p class="paper-card__title${pub.isPlaceholder ? ' paper-card__title--placeholder' : ''}">${escapeHTML(pub.title)}</p>
-            <p class="paper-card__meta">${escapeHTML(pub.venue)}</p>
-          </div>
-        </${tag}>`;
+        <article class="paper-card fade-in delay-2${pub.image ? '' : ' paper-card--no-media'}">
+          <${tag}${hrefAttr} class="paper-card__main">
+            ${media}
+            <span class="paper-card__body">
+              <span class="paper-card__title${pub.isPlaceholder ? ' paper-card__title--placeholder' : ''}">${escapeHTML(pub.title)}</span>
+              <span class="paper-card__meta">${escapeHTML(pub.venue)}${action}</span>
+            </span>
+          </${tag}>
+          ${more}
+        </article>`;
   }
 
   // Function to create HTML for a single publication (desktop layout)
@@ -118,31 +133,14 @@
     });
 
     // Collect links with display text, then sort by text length descending
-    let linkItems = [];
-    for (const [linkType, url] of Object.entries(pub.links || {})) {
-      if (url && url !== '') {
-        let linkText = '';
-        switch (linkType) {
-          case 'paper': linkText = 'Paper'; break;
-          case 'code': linkText = 'Code'; break;
-          case 'project': linkText = 'Project'; break;
-          case 'demo': linkText = 'Demo'; break;
-          case 'benchmark': linkText = 'Benchmark'; break;
-          default: linkText = linkType.charAt(0).toUpperCase() + linkType.slice(1);
-        }
-        linkItems.push({ url: url, text: linkText });
-      }
-    }
-    if (pub.misc && pub.misc.text && pub.misc.link && pub.misc.link !== '') {
-      linkItems.push({ url: pub.misc.link, text: pub.misc.text, isMisc: true });
-    }
+    const linkItems = linkItemsFor(pub.links, pub.misc);
     linkItems.sort(function (a, b) {
       return b.text.length - a.text.length;
     });
 
     const sidebarLinksHTML = linkItems.map(function (item) {
       const cls = item.isMisc ? 'button misc-button' : 'button';
-      const target = item.isMisc ? ' target="_blank"' : '';
+      const target = item.isMisc ? ' target="_blank" rel="noopener noreferrer"' : '';
       return `<a href="${escapeHTML(item.url)}" class="${cls}"${target}>${escapeHTML(item.text)}</a>`;
     }).join('\n            ');
 

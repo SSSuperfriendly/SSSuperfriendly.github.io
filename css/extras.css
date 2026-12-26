@@ -365,6 +365,7 @@
 
 @media (max-width: 600px) {
   .coffee-chat-actions .button {
+    box-sizing: border-box;
     display: block;
     width: 100%;
     padding: 12px 10px;
@@ -379,6 +380,8 @@
     flex: 1 1 100%;
     order: 3;
   }
+
+  .about-more { margin-right: 20px; }
 
   .news-more .button,
   .about-more .button {
@@ -426,9 +429,41 @@
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.bio-links .bio-link:hover,
-.bio-links .bio-link:focus {
+.bio-links .bio-link:disabled {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #888;
+  cursor: default;
+}
+
+.bio-links a.bio-link:hover,
+.bio-links a.bio-link:focus {
   color: #3589cd;
   background-color: #eaf2fa;
   text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  /* Keep the seven existing links on a single row when space permits. */
+  .bio-links {
+    justify-content: flex-start;
+    width: 100%;
+    gap: 0;
+    margin-left: -6px;
+  }
+  .bio-links .bio-link {
+    width: clamp(28px, calc((100vw - 132px) / 7), 40px);
+    height: 36px;
+    font-size: 18px;
+  }
+  .bio-link i { margin: 0; }
+  .honor-scope { white-space: normal; }
+  #publications-container img { max-width: 100%; }
+}
+
+@media (max-width: 327px) {
+  .bio-layout { grid-template-columns: 68px minmax(0, 1fr); }
+  .profile-img { width: 68px; height: 68px; }
+  .bio-affiliation--compact, .name-info__names { white-space: normal; }
 }
