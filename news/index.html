@@ -9,7 +9,7 @@
     <meta name="author" content="Chen Kunpeng">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="News archive.">
-    <meta name="deploy-sha" content="734adf0ff4f5d69464602876875a6be43ac1bf40">
+    <meta name="deploy-sha" content="b8c0e8ad8c4b8460df33f4cd5c5e632257735616">
 <link rel="canonical" href="https://SSSuperfriendly.github.io/news/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kunpeng Chen">
@@ -58,8 +58,17 @@
           <p class="page-eyebrow">Updates &amp; Activities</p>
           <h1>All News</h1>
         </header>
-        <div class="news-container news-container--full">
-
+        <div class="news-archive">
+          <nav class="news-years" aria-label="News by year">
+            <button type="button" aria-label="Newer year" hidden></button>
+            <a href="#year-2026">2026</a>
+            <a href="#year-2025">2025</a>
+            <a href="#year-2024">2024</a>
+            <a href="#year-2023">2023</a>
+            <button type="button" aria-label="Older year" hidden></button>
+          </nav>
+          <div class="news-container news-container--full">
+            <div class="news-year" id="year-2026" role="region" aria-label="2026">
         <div class="news-item">
           <div class="news-date">2026.12</div>
           <div class="news-content"><p>I'm joining <span class="news-company"><img class="news-logo" src="/images/alibaba-color.svg" alt="" width="16" height="16">Alibaba</span> for a one-year research internship focused on algorithms for AIGC.</p>
@@ -120,6 +129,8 @@
           <div class="news-content"><p>I was reported by the <a href="https://mp.weixin.qq.com/s/4OUU9Q_b92zVZD_kifs9lw" target="_blank" rel="noopener noreferrer">Tongji University</a>!</p>
 </div>
         </div>
+          </div>
+          <div class="news-year" id="year-2025" role="region" aria-label="2025">
         <div class="news-item">
           <div class="news-date">2025.12</div>
           <div class="news-content"><p>I was awarded the Grand Prize in <a href="https://mp.weixin.qq.com/s/LayLbHoEb5ktYgWZMuiR7g" target="_blank" rel="noopener noreferrer">the 20th National Environmental Friendly Science and Technology Competition</a>!</p>
@@ -145,18 +156,25 @@
           <div class="news-content"><p>I got an research internship opportunity in <a href="https://srias.tongji.edu.cn/main.htm" target="_blank" rel="noopener noreferrer">SRIAS</a>, advised by Prof. Minghui Liwang!</p>
 </div>
         </div>
+          </div>
+          <div class="news-year" id="year-2024" role="region" aria-label="2024">
         <div class="news-item">
           <div class="news-date">2024.03</div>
           <div class="news-content"><p>I was admitted to <a href="https://ghc.tongji.edu.cn/" target="_blank" rel="noopener noreferrer">Guohao College</a>(top 12 selected school-wide)!</p>
 </div>
         </div>
+          </div>
+          <div class="news-year" id="year-2023" role="region" aria-label="2023">
         <div class="news-item">
           <div class="news-date">2023.09</div>
           <div class="news-content"><p>I was admitted to <a href="https://www.tongji.edu.cn/" target="_blank" rel="noopener noreferrer">Tongji University</a>!</p>
 </div>
         </div>
+          </div>
+          </div>
         </div>
       </section>
+      <script src="/js/news.js"></script>
 
       <footer>
         <hr>
