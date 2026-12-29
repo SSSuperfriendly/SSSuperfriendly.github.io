@@ -402,21 +402,6 @@ hr {
   color: #222;
 }
 
-.paper-sidebar .misc-button {
-  background: #ffffff !important;
-  color: #777 !important;
-  font-size: 12px !important;
-  font-weight: 500 !important;
-  padding: 1px 6px !important;
-  /* border-radius: 4px !important; */
-  text-decoration: none !important;
-}
-
-.paper-sidebar .misc-button:hover {
-  background: #f0f0f0 !important;
-  color: #222 !important;
-}
-
 .paper-main {
   flex: 1 1 auto;
   text-align: left;
@@ -680,26 +665,6 @@ hr {
   white-space: nowrap;
 }
 
-.bio-links {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 3px;
-  margin-top: 0;
-}
-
-.bio-links a {
-  color: #777;
-  font-size: 12px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.bio-links a:hover {
-  color: #222;
-}
-
 .bio-text {
   text-align: left;
   font-size: 16px;
@@ -763,16 +728,6 @@ hr {
 .bio-button:hover {
   background-color: #ff6200 !important;
   color: #ffffff !important;
-}
-
-.misc-button {
-  background-color: #ffbb00 !important;
-  color: #ffffff !important;
-}
-
-.misc-button:hover {
-  background-color: #ffecaf !important;
-  color: #000000 !important;
 }
 
 /* Print styles */

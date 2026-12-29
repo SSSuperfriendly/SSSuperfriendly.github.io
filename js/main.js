@@ -70,32 +70,14 @@ function initSiteNav() {
     return;
   }
 
-  nav.querySelectorAll('a[href^="#"], a[href^="/#"]').forEach(function(link) {
+  // Every subpage has a #Top. Leave /# links there to native navigation.
+  if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+  nav.querySelectorAll('a[href^="/#"]').forEach(function(link) {
     link.addEventListener('click', function(event) {
-      if (!isPlainLeftClick(event)) {
-        return;
-      }
-      var href = link.getAttribute('href');
-      var hash = href.indexOf('#') >= 0 ? href.slice(href.indexOf('#')) : '';
-      var isHomeAnchor = href.charAt(0) === '/';
-      var onHome = window.location.pathname === '/'
-        || window.location.pathname === '/index.html';
-      var target = hash ? document.querySelector(hash) : null;
-
-      // /#hash links always target homepage sections. Every subpage has its
-      // own #Top, so a bare existence check would wrongly treat them as local
-      // and never navigate home (e.g. About Me dead on /news/#Top).
-      if (isHomeAnchor && !onHome) {
-        window.location.href = '/' + hash;
-        return;
-      }
-
-      if (!target) {
-        // The anchor lives on the homepage — go there (falls back to the
-        // browser's native fragment navigation once the page loads).
-        window.location.href = '/' + hash;
-        return;
-      }
+      if (!isPlainLeftClick(event)) return;
+      const hash = link.hash;
+      const target = document.getElementById(hash.slice(1));
+      if (!target) return;
 
       event.preventDefault();
       var layout = window.matchMedia('(max-width: 600px)').matches ? 'mobile' : 'desktop';
@@ -207,17 +189,6 @@ async function fetchJSON(url) {
   return response.json();
 }
 
-// Author links are a pure enhancement: if they fail to load the names simply
-// render without links, so a failure here never takes the list down.
-async function loadAuthorLinks() {
-  try {
-    authorLinks = await fetchJSON('/data/authors.json');
-  } catch (error) {
-    authorLinks = {};
-    console.error('Error loading author links:', error);
-  }
-}
-
 function publicationMatchesFilter(publication, filter) {
   if (publication.show !== true) {
     return false;
@@ -241,18 +212,16 @@ function renderPublicationList(publications, filter) {
   // those nodes instead of re-rendering them, so the entrance animation does
   // not play twice and the section never blanks out between paints.
   const wrapper = filter === 'selected'
-    ? container.querySelector('.research-static--' + (mode === 'mobile' ? 'mobile' : 'desktop'))
+    ? container.querySelector('.research-static--' + mode)
     : null;
-  if (wrapper && render) {
+  if (wrapper) {
     const nodes = Array.from(wrapper.childNodes);
     container.replaceChildren(...nodes);
     initPlaceholderTitleEffects(container);
     return;
   }
 
-  container.innerHTML = render
-    ? render.renderPublications(publications, authorLinks, mode)
-    : '';
+  container.innerHTML = render.renderPublications(publications, authorLinks, mode);
   initPlaceholderTitleEffects(container);
 }
 
@@ -482,33 +451,25 @@ function initResearchFilter() {
 // list, so this only ever upgrades it; on failure the built-in list stays and
 // an accessible retry notice is shown.
 async function loadResearchData() {
-  const container = document.getElementById('publications-container');
-  if (!container) {
-    return;
-  }
-
+  const retry = document.querySelector('.research-status__retry');
+  if (retry) retry.disabled = true;
   try {
-    const results = await Promise.all([
-      loadAuthorLinks(),
+    const [papers, authors] = await Promise.all([
       fetchJSON('/data/publications.json'),
+      fetchJSON('/data/authors.json').catch(() => ({})),
     ]);
-    allPublications = results[1];
+    if (!Array.isArray(papers)) throw new Error('Invalid publication list');
+    allPublications = papers;
+    authorLinks = authors;
     initResearchFilter();
   } catch (error) {
     console.error('Error loading publications:', error);
-    allPublications = [];
     showResearchError('Could not load the publication list.');
-    document.querySelectorAll('.research-filter__btn').forEach(function(button) {
-      button.disabled = true;
-    });
   }
 }
 
-// Run when DOM is loaded — but only on pages that actually have the module.
-if (document.getElementById('publications-container')) {
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadResearchData);
-  } else {
-    loadResearchData();
-  }
+// Loaded at the end of the page. Without the renderer keep the static
+// lists intact and the topic buttons disabled, even on viewport changes.
+if (window.SitePublications && document.getElementById('publications-container')) {
+  loadResearchData();
 }

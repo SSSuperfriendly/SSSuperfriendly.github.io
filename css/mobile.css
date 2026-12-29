@@ -565,26 +565,6 @@ hr {
   margin-bottom: 0;
 }
 
-.bio-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  margin-top: 4px;
-}
-
-.bio-links a {
-  color: #4a4a4a;
-  font-size: 13px;
-  text-decoration: underline;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-weight: 700;
-}
-
-.bio-links a:hover,
-.bio-links a:focus {
-  color: #8f8f8f;
-}
-
 .bio-main {
   display: contents;
   margin-top: 0;
@@ -721,16 +701,6 @@ hr {
 
 .bio-button:hover {
   background-color: #ff7700 !important;
-  color: #ffffff !important;
-}
-
-.misc-button {
-  background-color: #ffdc91 !important;
-  color: #000000 !important;
-}
-
-.misc-button:hover {
-  background-color: #ffc400 !important;
   color: #ffffff !important;
 }
 

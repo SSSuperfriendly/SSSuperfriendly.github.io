@@ -46,10 +46,6 @@
     return items;
   }
 
-  function getPublicationCardLink(links, misc) {
-    return linkItemsFor(links, misc)[0]?.url || '';
-  }
-
   function getPublicationTitleLink(links) {
     return linkItemsFor(links, null, ['project', 'paper'])[0]?.url || '';
   }
@@ -139,9 +135,8 @@
     });
 
     const sidebarLinksHTML = linkItems.map(function (item) {
-      const cls = item.isMisc ? 'button misc-button' : 'button';
       const target = item.isMisc ? ' target="_blank" rel="noopener noreferrer"' : '';
-      return `<a href="${escapeHTML(item.url)}" class="${cls}"${target}>${escapeHTML(item.text)}</a>`;
+      return `<a href="${escapeHTML(item.url)}" class="button"${target}>${escapeHTML(item.text)}</a>`;
     }).join('\n            ');
 
     const authorsParagraphHTML = authorsHTML
@@ -202,10 +197,7 @@
   }
 
   return {
-    escapeHTML: escapeHTML,
-    getPublicationCardLink: getPublicationCardLink,
     getPublicationTitleLink: getPublicationTitleLink,
-    createHighlightsHTML: createHighlightsHTML,
     renderPublication: renderPublication,
     renderPublications: renderPublications,
   };
