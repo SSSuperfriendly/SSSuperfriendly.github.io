@@ -560,6 +560,34 @@
   text-decoration: none;
 }
 
+/* Frame the handwriting without changing the transparent source PNG. */
+.bio-motto {
+  display: block;
+  width: clamp(148px, 50vw - 352px, 220px);
+  aspect-ratio: 1260 / 170;
+  object-fit: cover;
+  object-position: left;
+  pointer-events: none;
+}
+
+.bio-motto-tail { display: none; }
+
+/* Narrow sidebar: wrap after “of” at source x=520, at 1/5 scale. */
+@media screen and (min-width: 601px) and (max-width: 1099px) {
+  .bio-motto {
+    width: 104px;
+    height: 34px;
+  }
+  .bio-motto-tail {
+    display: block;
+    width: 148px;
+    height: 34px;
+    margin-top: -10px;
+    object-fit: cover;
+    object-position: -104px center;
+  }
+}
+
 #bio-dialog {
   width: min(30rem, 100% - 32px);
   max-height: calc(100dvh - 40px);
@@ -649,6 +677,10 @@
     font-size: 18px;
   }
   .bio-link i { margin: 0; }
+  .bio-motto {
+    width: min(100%, 252px);
+    margin-bottom: -4px; /* Keep the portrait and intro in place. */
+  }
   .honor-scope { white-space: normal; }
   #publications-container img { max-width: 100%; }
 }
